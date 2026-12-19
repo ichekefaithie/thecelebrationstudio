@@ -634,17 +634,18 @@ async function certificate(a) {
     cv.height = CH;
     const c = cv.getContext('2d');
     const dark = c.createLinearGradient(0, 0, CW, CH);
-    dark.addColorStop(0, '#16101d');
-    dark.addColorStop(.54, '#0c0911');
+    dark.addColorStop(0, ultimate?'#32194c':global?'#29143f':'#16101d');
+    dark.addColorStop(.54, ultimate?'#170d25':global?'#140c20':'#0c0911');
     dark.addColorStop(1, '#040407');
     c.fillStyle = dark;
     c.fillRect(0, 0, CW, CH);
+    if(ultimate||global){const halo=c.createRadialGradient(260,490,0,260,490,650);halo.addColorStop(0,ultimate?'rgba(125,65,190,.24)':'rgba(105,58,165,.20)');halo.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=halo;c.fillRect(0,0,CW,CH);}
     // Recreate the original landscape template's angled purple corner and dark pinstriped paper folds.
     const p = c.createLinearGradient(0, 0, 490, 620);
-    p.addColorStop(0, ultimate?'#4d3213':global?'#30164e':'#3f126f');
-    p.addColorStop(.37, ultimate?'#ad7931':global?'#8054b7':'#6e2db0');
-    p.addColorStop(.76, ultimate?'#65451e':global?'#4d287c':'#44116e');
-    p.addColorStop(1, ultimate?'#241609':global?'#1d102f':'#210c3d');
+    p.addColorStop(0, ultimate?'#351451':global?'#30164e':'#3f126f');
+    p.addColorStop(.37, ultimate?'#8142b8':global?'#8054b7':'#6e2db0');
+    p.addColorStop(.76, ultimate?'#48216c':global?'#4d287c':'#44116e');
+    p.addColorStop(1, ultimate?'#210c36':global?'#1d102f':'#210c3d');
     polygon(c, [[0, 0], [466, 0], [0, 688]], p);
     if(ultimate||global){c.save();c.beginPath();c.moveTo(0,0);c.lineTo(466,0);c.lineTo(0,688);c.closePath();c.clip();const sheen=c.createLinearGradient(0,0,420,400);sheen.addColorStop(0,'transparent');sheen.addColorStop(.43,'transparent');sheen.addColorStop(.5,ultimate?'rgba(255,224,155,.22)':'rgba(230,209,255,.20)');sheen.addColorStop(.57,'transparent');sheen.addColorStop(1,'transparent');c.fillStyle=sheen;c.fillRect(0,0,490,690);c.restore();}
     const fold = c.createLinearGradient(0, 500, 550, CH);
@@ -703,7 +704,7 @@ async function certificate(a) {
     tracked(c, a.seal, mx, my + 28, 25, 3, 116, '#e6c980', 'center', '700');
     // The award is layered in front of the lower ribbon and rests above the branding.
     if(trophy){
-        const th=755, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=948;
+        const th=ultimate?800:global?780:755, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=948;
         c.save();
         const glow=c.createRadialGradient(245,565,40,245,565,300);
         glow.addColorStop(0,ultimate?'rgba(220,161,62,.34)':global?'rgba(170,120,235,.34)':'rgba(137,70,190,.24)');glow.addColorStop(1,'rgba(137,70,190,0)');
