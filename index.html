@@ -703,7 +703,18 @@ async function certificate(a) {
     text(c, a.year, mx, my - 15, 38, 110, '#e6c980', '400', 'center');
     tracked(c, a.seal, mx, my + 28, 25, 3, 116, '#e6c980', 'center', '700');
     // The award is layered in front of the lower ribbon and rests above the branding.
-    if(trophy){
+    if(ultimate||global){
+      c.save();c.translate(243,930);
+      const metal=c.createLinearGradient(-115,0,115,0);metal.addColorStop(0,'#80501e');metal.addColorStop(.22,'#d4a45a');metal.addColorStop(.43,'#fff0b8');metal.addColorStop(.55,'#b27b32');metal.addColorStop(.78,'#f2d18a');metal.addColorStop(1,'#80501e');
+      c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=24;c.shadowOffsetY=12;
+      const base=c.createLinearGradient(0,-75,0,0);base.addColorStop(0,'#383039');base.addColorStop(.2,'#17151b');base.addColorStop(1,'#070609');
+      polygon(c,[[-116,-5],[-105,-69],[105,-69],[116,-5]],base);c.fillStyle=metal;c.fillRect(-105,-74,210,7);
+      c.shadowBlur=0;c.shadowOffsetY=0;
+      c.fillStyle=metal;c.beginPath();c.moveTo(-65,-74);c.bezierCurveTo(-10,-175,-135,-350,-80,-505);c.bezierCurveTo(-55,-580,5,-625,88,-655);c.bezierCurveTo(5,-565,-12,-480,12,-390);c.bezierCurveTo(45,-270,22,-160,65,-74);c.closePath();c.fill();
+      c.beginPath();c.moveTo(0,-74);c.bezierCurveTo(100,-230,130,-370,65,-495);c.bezierCurveTo(160,-380,145,-200,42,-74);c.closePath();c.fill();
+      c.strokeStyle='rgba(255,241,190,.8)';c.lineWidth=2;c.beginPath();c.moveTo(-55,-95);c.bezierCurveTo(-12,-200,-120,-360,-65,-505);c.bezierCurveTo(-38,-575,20,-617,88,-655);c.stroke();
+      c.restore();
+    }else if(trophy){
         const th=ultimate?800:global?780:755, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=948;
         c.save();
         const glow=c.createRadialGradient(245,565,40,245,565,300);
@@ -718,14 +729,11 @@ async function certificate(a) {
         c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=25;c.shadowOffsetX=12;c.shadowOffsetY=13;
         c.drawImage(trophy,-tw/2,-th,tw,th);c.restore();c.restore();
     }
-    // Thin brushed-gold frame, restrained enough to keep the award and lettering dominant.
-    c.save();c.strokeStyle=ultimate?'rgba(240,199,112,.85)':global?'rgba(221,199,248,.72)':'rgba(213,175,105,.43)';c.lineWidth=ultimate||global?2.2:1.4;c.strokeRect(36,36,CW-72,CH-72);
-    c.strokeStyle=ultimate?'rgba(237,202,141,.46)':global?'rgba(221,199,248,.38)':'rgba(237,202,141,.18)';c.lineWidth=1;c.strokeRect(44,44,CW-88,CH-88);c.restore();
     const x = 540, w = 930;
     const gl = c.createLinearGradient(x, 150, x + 800, 250);
-    gl.addColorStop(0, ultimate?'#b47b2c':global?'#c3acd9':'#d1a65d');
-    gl.addColorStop(.48, ultimate?'#fff0b8':global?'#f4eaff':'#f5dc9e');
-    gl.addColorStop(1, ultimate?'#c89745':global?'#b29acb':'#ba8c43');
+    gl.addColorStop(0, '#d1a65d');
+    gl.addColorStop(.48, '#f5dc9e');
+    gl.addColorStop(1, '#ba8c43');
     // Individual award name is the main headline, never inherited from shared wording.
     tracked(c, String(a.certificateWording || '').toUpperCase(), x, 119, 25, 3.3, w, '#f1e4cb', 'left', '600');
     let headline=String(a.award||'').toUpperCase(), hs=96, rows=wrap(c,headline,hs,w,'700');
