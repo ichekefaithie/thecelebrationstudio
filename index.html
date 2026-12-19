@@ -676,7 +676,7 @@ async function certificate(a) {
     fold2.addColorStop(1, '#0a0b0d');
     polygon(c, [[255, 311], [309, 493], [521, CH], [369, CH]], fold2);
     // Medal and two ribbons aligned to the original reference.
-    const mx = 186, my = 248, R = 89;
+    const mx = 186, my = 205, R = 89;
     const g = c.createLinearGradient(mx - 90, my - 100, mx + 95, my + 140);
     g.addColorStop(0, '#fff0af');
     g.addColorStop(.4, '#d6aa54');
@@ -703,19 +703,8 @@ async function certificate(a) {
     text(c, a.year, mx, my - 15, 38, 110, '#e6c980', '400', 'center');
     tracked(c, a.seal, mx, my + 28, 25, 3, 116, '#e6c980', 'center', '700');
     // The award is layered in front of the lower ribbon and rests above the branding.
-    if(ultimate||global){
-      c.save();c.translate(243,930);
-      const metal=c.createLinearGradient(-115,0,115,0);metal.addColorStop(0,'#80501e');metal.addColorStop(.22,'#d4a45a');metal.addColorStop(.43,'#fff0b8');metal.addColorStop(.55,'#b27b32');metal.addColorStop(.78,'#f2d18a');metal.addColorStop(1,'#80501e');
-      c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=24;c.shadowOffsetY=12;
-      const base=c.createLinearGradient(0,-75,0,0);base.addColorStop(0,'#383039');base.addColorStop(.2,'#17151b');base.addColorStop(1,'#070609');
-      polygon(c,[[-116,-5],[-105,-69],[105,-69],[116,-5]],base);c.fillStyle=metal;c.fillRect(-105,-74,210,7);
-      c.shadowBlur=0;c.shadowOffsetY=0;
-      c.fillStyle=metal;c.beginPath();c.moveTo(-65,-74);c.bezierCurveTo(-10,-175,-135,-350,-80,-505);c.bezierCurveTo(-55,-580,5,-625,88,-655);c.bezierCurveTo(5,-565,-12,-480,12,-390);c.bezierCurveTo(45,-270,22,-160,65,-74);c.closePath();c.fill();
-      c.beginPath();c.moveTo(0,-74);c.bezierCurveTo(100,-230,130,-370,65,-495);c.bezierCurveTo(160,-380,145,-200,42,-74);c.closePath();c.fill();
-      c.strokeStyle='rgba(255,241,190,.8)';c.lineWidth=2;c.beginPath();c.moveTo(-55,-95);c.bezierCurveTo(-12,-200,-120,-360,-65,-505);c.bezierCurveTo(-38,-575,20,-617,88,-655);c.stroke();
-      c.restore();
-    }else if(trophy){
-        const th=ultimate?800:global?780:755, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=948;
+    if(trophy){
+        const th=ultimate?755:global?755:735, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=900;
         c.save();
         const glow=c.createRadialGradient(245,565,40,245,565,300);
         glow.addColorStop(0,ultimate?'rgba(220,161,62,.34)':global?'rgba(170,120,235,.34)':'rgba(137,70,190,.24)');glow.addColorStop(1,'rgba(137,70,190,0)');
