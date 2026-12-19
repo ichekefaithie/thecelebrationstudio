@@ -641,11 +641,12 @@ async function certificate(a) {
     c.fillRect(0, 0, CW, CH);
     // Recreate the original landscape template's angled purple corner and dark pinstriped paper folds.
     const p = c.createLinearGradient(0, 0, 490, 620);
-    p.addColorStop(0, '#3f126f');
-    p.addColorStop(.37, '#6e2db0');
-    p.addColorStop(.76, '#44116e');
-    p.addColorStop(1, '#210c3d');
+    p.addColorStop(0, ultimate?'#4d3213':global?'#30164e':'#3f126f');
+    p.addColorStop(.37, ultimate?'#ad7931':global?'#8054b7':'#6e2db0');
+    p.addColorStop(.76, ultimate?'#65451e':global?'#4d287c':'#44116e');
+    p.addColorStop(1, ultimate?'#241609':global?'#1d102f':'#210c3d');
     polygon(c, [[0, 0], [466, 0], [0, 688]], p);
+    if(ultimate||global){c.save();c.beginPath();c.moveTo(0,0);c.lineTo(466,0);c.lineTo(0,688);c.closePath();c.clip();const sheen=c.createLinearGradient(0,0,420,400);sheen.addColorStop(0,'transparent');sheen.addColorStop(.43,'transparent');sheen.addColorStop(.5,ultimate?'rgba(255,224,155,.22)':'rgba(230,209,255,.20)');sheen.addColorStop(.57,'transparent');sheen.addColorStop(1,'transparent');c.fillStyle=sheen;c.fillRect(0,0,490,690);c.restore();}
     const fold = c.createLinearGradient(0, 500, 550, CH);
     fold.addColorStop(0, '#101114');
     fold.addColorStop(.5, '#050608');
@@ -705,7 +706,7 @@ async function certificate(a) {
         const th=755, tw=th*trophy.naturalWidth/trophy.naturalHeight, baseX=243,baseY=948;
         c.save();
         const glow=c.createRadialGradient(245,565,40,245,565,300);
-        glow.addColorStop(0,'rgba(137,70,190,.24)');glow.addColorStop(1,'rgba(137,70,190,0)');
+        glow.addColorStop(0,ultimate?'rgba(220,161,62,.34)':global?'rgba(170,120,235,.34)':'rgba(137,70,190,.24)');glow.addColorStop(1,'rgba(137,70,190,0)');
         c.fillStyle=glow;c.fillRect(0,170,530,780);
         // A soft cast shadow and tight contact shadow anchor the marble base to the certificate.
         c.save();c.translate(baseX+17,baseY+9);c.scale(1,.19);
@@ -717,20 +718,13 @@ async function certificate(a) {
         c.drawImage(trophy,-tw/2,-th,tw,th);c.restore();c.restore();
     }
     // Thin brushed-gold frame, restrained enough to keep the award and lettering dominant.
-    c.save();c.strokeStyle='rgba(213,175,105,.43)';c.lineWidth=1.4;c.strokeRect(36,36,CW-72,CH-72);
-    c.strokeStyle='rgba(237,202,141,.18)';c.lineWidth=1;c.strokeRect(44,44,CW-88,CH-88);c.restore();
-    if(ultimate||global){
-      c.save();const metal=ultimate?'#e9c77d':'#d8c7f1';c.strokeStyle=metal;c.lineWidth=2.2;
-      for(const [x,y,sx,sy] of [[52,52,1,1],[CW-52,52,-1,1],[52,CH-52,1,-1],[CW-52,CH-52,-1,-1]]){c.save();c.translate(x,y);c.scale(sx,sy);c.beginPath();c.moveTo(0,95);c.lineTo(0,0);c.lineTo(95,0);c.stroke();c.beginPath();c.moveTo(9,65);c.lineTo(9,9);c.lineTo(65,9);c.stroke();polygon(c,[[0,0],[8,18],[18,8]],metal);c.restore();}
-      const bx=1420,by=120;c.translate(bx,by);c.strokeStyle=metal;c.fillStyle=metal;c.lineWidth=1.8;c.beginPath();c.arc(0,0,28,0,Math.PI*2);c.stroke();
-      if(ultimate){polygon(c,[[-16,7],[-19,-10],[-8,-2],[0,-16],[8,-2],[19,-10],[16,7]],metal);c.fillRect(-15,11,30,3);}else{c.beginPath();c.arc(0,0,17,0,Math.PI*2);c.stroke();c.beginPath();c.ellipse(0,0,7,17,0,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(-17,0);c.lineTo(17,0);c.stroke();}
-      c.restore();
-    }
+    c.save();c.strokeStyle=ultimate?'rgba(240,199,112,.85)':global?'rgba(221,199,248,.72)':'rgba(213,175,105,.43)';c.lineWidth=ultimate||global?2.2:1.4;c.strokeRect(36,36,CW-72,CH-72);
+    c.strokeStyle=ultimate?'rgba(237,202,141,.46)':global?'rgba(221,199,248,.38)':'rgba(237,202,141,.18)';c.lineWidth=1;c.strokeRect(44,44,CW-88,CH-88);c.restore();
     const x = 540, w = 930;
     const gl = c.createLinearGradient(x, 150, x + 800, 250);
-    gl.addColorStop(0, '#d1a65d');
-    gl.addColorStop(.48, '#f5dc9e');
-    gl.addColorStop(1, '#ba8c43');
+    gl.addColorStop(0, ultimate?'#b47b2c':global?'#c3acd9':'#d1a65d');
+    gl.addColorStop(.48, ultimate?'#fff0b8':global?'#f4eaff':'#f5dc9e');
+    gl.addColorStop(1, ultimate?'#c89745':global?'#b29acb':'#ba8c43');
     // Individual award name is the main headline, never inherited from shared wording.
     tracked(c, String(a.certificateWording || '').toUpperCase(), x, 119, 25, 3.3, w, '#f1e4cb', 'left', '600');
     let headline=String(a.award||'').toUpperCase(), hs=96, rows=wrap(c,headline,hs,w,'700');
